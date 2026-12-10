@@ -39,6 +39,8 @@ jobs:
           image_url: https://github.com/PhotonVision/photon-image-modifier/releases/download/v2027.0.0/photonvision_raspi_dev.img.xz
           additional_mb: 1500
           commands: |
+            apt-get update
+            apt-get install --only-upgrade -y libcamera-dev
             cmake -B cmake_build -DCMAKE_BUILD_TYPE=Release
             cmake --build cmake_build -j 4
 
