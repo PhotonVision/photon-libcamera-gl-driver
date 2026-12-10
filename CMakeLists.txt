@@ -12,8 +12,8 @@ find_package(PkgConfig REQUIRED)
 find_package(OpenGL REQUIRED COMPONENTS OpenGL EGL)
 pkg_check_modules(LIBDRM REQUIRED libdrm)
 
-# we now require libcamera 0.6
-set(LIBCAMERA_MIN_VERSION "0.6" CACHE STRING "Minimum libcamera version")
+# we now require libcamera 0.8
+set(LIBCAMERA_MIN_VERSION "0.8" CACHE STRING "Minimum libcamera version")
 pkg_check_modules(LIBCAMERA REQUIRED "libcamera>=${LIBCAMERA_MIN_VERSION}")
 
 pkg_check_modules(LIBGBM REQUIRED gbm)

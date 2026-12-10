@@ -17,7 +17,7 @@ jobs:
       - uses: gradle/actions/wrapper-validation@v5
 
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04-arm
     needs: [validation]
     steps:
       - uses: actions/checkout@v6
@@ -34,13 +34,13 @@ jobs:
           java-version: 25
           distribution: temurin
 
-      - uses: pguyot/arm-runner-action@v2
+      - uses: photonvision/photon-image-runner@v2.1.0
         with:
-          base_image: https://github.com/PhotonVision/photon-image-modifier/releases/download/v2027.0.0/photonvision_raspi_dev.img.xz
-          cpu: cortex-a7
-          image_additional_mb: 1500
-          bind_mount_repository: true
+          image_url: https://github.com/PhotonVision/photon-image-modifier/releases/download/v2027.0.0/photonvision_raspi_dev.img.xz
+          additional_mb: 1500
           commands: |
+            apt-get update
+            apt-get install --only-upgrade -y libcamera-dev
             cmake -B cmake_build -DCMAKE_BUILD_TYPE=Release
             cmake --build cmake_build -j 4
 

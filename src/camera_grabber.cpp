@@ -22,6 +22,7 @@
 
 #include <cstdio>
 #include <iostream>
+#include <span>
 #include <stdexcept>
 #include <utility>
 
@@ -151,7 +152,7 @@ void CameraGrabber::setControls(libcamera::Request *request) {
 
     if (m_model != OV9281) {
         controls_.set(controls::ColourGains,
-                      libcamera::Span<const float, 2>{
+                      std::span<const float, 2>{
                           {m_settings.awbRedGain,
                            m_settings.awbBlueGain}}); // AWB gains, red and
                                                       // blue, unknown range
@@ -174,11 +175,13 @@ void CameraGrabber::setControls(libcamera::Request *request) {
                       true); // Auto exposure disabled
 
         controls_.set(controls::AeMeteringMode,
-                      controls::MeteringCentreWeighted);
+                      controls::AeMeteringModeCentreWeighted);
         if (m_model == OV9281) {
-            controls_.set(controls::AeExposureMode, controls::ExposureNormal);
+            controls_.set(controls::AeExposureMode,
+                          controls::AeExposureModeNormal);
         } else {
-            controls_.set(controls::AeExposureMode, controls::ExposureShort);
+            controls_.set(controls::AeExposureMode,
+                          controls::AeExposureModeShort);
         }
     } else {
         controls_.set(controls::AeEnable,
@@ -193,7 +196,7 @@ void CameraGrabber::setControls(libcamera::Request *request) {
     constexpr const int MAX_FRAME_TIME = 1e6 / 1;
     controls_.set(
         libcamera::controls::FrameDurationLimits,
-        libcamera::Span<const int64_t, 2>{{MIN_FRAME_TIME, MAX_FRAME_TIME}});
+        std::span<const int64_t, 2>{{MIN_FRAME_TIME, MAX_FRAME_TIME}});
 
     controls_.set(controls::ExposureValue, 0);
 
