@@ -4,7 +4,7 @@ build
 .cache/
 compile_commands.json
 photon_sysroot*
-build-pi/*
-cmake_build/*
-.gradle/*
+build-pi/
+cmake_build/
+.gradle/
 *.jar
